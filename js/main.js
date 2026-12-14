@@ -4,6 +4,8 @@
   const mqMobile = window.matchMedia('(max-width: 1023px)');
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  // масштаб страницы (шире 1440 — пропорциональное увеличение, см. <head>)
+  const zoom = () => parseFloat(document.documentElement.style.zoom) || 1;
 
   /* ---------- Появление: заголовки и цифры — через размытие, остальное — через прозрачность ---------- */
   $$('[data-stagger]').forEach(group => {
@@ -44,7 +46,8 @@
     const h = hero.offsetHeight;
     if (y > h) return;
     const k = mqMobile.matches ? 0.3 : 0.4;
-    heroBgs.forEach(bg => { bg.style.transform = `translate3d(0, ${y * k}px, 0)`; });
+    const t = y * k / zoom(); // прокрутка — в экранных px, сдвиг внутри масштаба — в px макета
+    heroBgs.forEach(bg => { bg.style.transform = `translate3d(0, ${t}px, 0)`; });
   };
 
   /* ---------- Шапка: прячется при прокрутке вниз, появляется при прокрутке вверх ---------- */
@@ -255,7 +258,7 @@
     btn.addEventListener('click', () => {
       const item = track.firstElementChild;
       const gap = parseFloat(getComputedStyle(track).columnGap) || 8;
-      const step = item.getBoundingClientRect().width + gap;
+      const step = item.offsetWidth + gap; // в px макета, как scrollLeft
       track.scrollBy({ left: btn.dataset.slide === 'next' ? step : -step, behavior: reduce ? 'auto' : 'smooth' });
     });
   });
@@ -281,8 +284,8 @@
       box.style.marginLeft = '';
       const r = box.getBoundingClientRect(), pad = 16;
       const over = r.right - (document.documentElement.clientWidth - pad);
-      if (over > 0) box.style.marginLeft = -over + 'px';
-      else if (r.left < pad) box.style.marginLeft = (pad - r.left) + 'px';
+      if (over > 0) box.style.marginLeft = -over / zoom() + 'px';
+      else if (r.left < pad) box.style.marginLeft = (pad - r.left) / zoom() + 'px';
     };
     btn.addEventListener('mouseenter', place);
     tip.addEventListener('focusin', place);

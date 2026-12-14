@@ -8,6 +8,19 @@
 <link rel="preload" href="assets/fonts/Montserrat-VariableFont_wght.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="css/style.css?v=35">
 <script>document.documentElement.classList.add('js');
+(function () { // пропорциональный масштаб: шире 1440 страница — это макет 1440, увеличенный на всю ширину
+  var d = document.documentElement, base = 1440;
+  function fit() {
+    d.style.zoom = '';
+    var w = d.clientWidth, k = w > base ? w / base : 1;
+    d.style.zoom = k === 1 ? '' : String(k);
+    d.style.setProperty('--zoom', k);
+  }
+  window.__fitZoom = fit;
+  fit();
+  addEventListener('resize', fit);
+  addEventListener('DOMContentLoaded', fit);
+})();
 (function () { // варианты экранов: ?hero=2&so=2 или выбор в переключателе (запоминается)
   var d = document.documentElement, q = new URLSearchParams(location.search);
   ['hero', 'so'].forEach(function (k) {
@@ -609,6 +622,6 @@
   </div>
 </div>
 
-<script src="js/main.js?v=7" defer></script>
+<script src="js/main.js?v=8" defer></script>
 </body>
 </html>
