@@ -927,3 +927,12 @@ body.menu-open .vswitch { display: none; }
   .vswitch__row { gap: 10px; }
   .vswitch__opts button { width: 26px; height: 24px; }
 }
+
+/* Макет 188:379: крайняя карточка пары — 8px от края экрана и шире на 16 (358 + 342) */
+@media (min-width: 1024px) {
+  .women__cards, .career__cards { left: 8px; width: calc(50% - 12px); grid-template-columns: calc(50% + 4px) 1fr; }
+  .footer__cards { right: 8px; grid-template-columns: 1fr calc(50% + 4px); }
+  .footer__menu { padding-left: 20px; }
+  .footer__menu--2 { padding-left: 12px; }
+  .footer__copy { bottom: 42px; }
+}
