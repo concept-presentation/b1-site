@@ -220,16 +220,10 @@
   const vs = $('#vswitch');
   if (vs) {
     const root = document.documentElement;
-    const toggle = $('.vswitch__toggle', vs), body = $('.vswitch__body', vs);
     const sync = () => $$('[data-v]', vs).forEach(b => {
       const on = root.getAttribute(`data-v-${b.dataset.v}`) === b.dataset.val;
       b.classList.toggle('is-active', on);
       b.setAttribute('aria-pressed', String(on));
-    });
-    toggle.addEventListener('click', () => {
-      const open = body.hidden;
-      body.hidden = !open;
-      toggle.setAttribute('aria-expanded', String(open));
     });
     $$('[data-v]', vs).forEach(b => b.addEventListener('click', () => {
       const k = b.dataset.v, v = b.dataset.val;

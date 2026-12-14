@@ -845,11 +845,8 @@ br.m { display: none; }
 }
 
 /* ---------- Переключатель вариантов ---------- */
-.vswitch { position: fixed; left: 16px; bottom: 16px; z-index: 300; font-size: 13px; font-weight: 500; line-height: 1.2; color: var(--white); }
-.vswitch__toggle { height: 36px; padding: 0 14px; border-radius: var(--r); background: var(--dk); color: var(--white); transition: background-color .25s; }
-.vswitch__toggle:hover, .vswitch__toggle[aria-expanded="true"] { background: var(--green); }
-.vswitch__body { position: absolute; left: 0; bottom: 44px; display: grid; gap: 10px; min-width: 232px; padding: 12px; border-radius: var(--r); background: var(--dk); }
-.vswitch__body[hidden] { display: none; }
+.vswitch { position: fixed; right: 16px; bottom: 16px; z-index: 300; font-size: 13px; font-weight: 500; line-height: 1.2; color: var(--white); }
+.vswitch__body { display: grid; gap: 10px; min-width: 232px; padding: 12px; border-radius: var(--r); background: var(--dk); box-shadow: 0 8px 24px rgba(0, 0, 0, .2); }
 .vswitch__row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .vswitch__opts { display: flex; gap: 4px; }
 .vswitch__opts button { width: 32px; height: 28px; border-radius: 4px; background: rgba(255, 255, 255, .1); color: var(--white); transition: background-color .25s; }
@@ -924,3 +921,9 @@ br.m { display: none; }
   .menu__subscribe { height: 48px; font-size: 14px; letter-spacing: -.02em; }
 }
 body.menu-open .vswitch { display: none; }
+@media (max-width: 1023px) {
+  .vswitch { right: 8px; bottom: 8px; font-size: 11px; }
+  .vswitch__body { min-width: 0; gap: 6px; padding: 8px; }
+  .vswitch__row { gap: 10px; }
+  .vswitch__opts button { width: 26px; height: 24px; }
+}
