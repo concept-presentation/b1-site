@@ -935,3 +935,13 @@ body.menu-open .vswitch { display: none; }
   .footer__menu--2 { padding-left: 12px; }
   .footer__copy { bottom: 42px; }
 }
+
+/* Наведение на «Горнодобывающую…»: пшеница сменяется рудой (макет 325:13358, фото −29/−71, 1678×942) */
+.so__bg .so__img--ore {
+  opacity: 0; top: 17px; bottom: auto; height: 942px;
+  left: calc(237px - (100% - 474px) * .02014); right: auto; width: calc((100% - 474px) * 1.16528);
+}
+@media (min-width: 1024px) and (hover: hover) {
+  .so[data-state="industries"]:has(.tile--ore:hover, .tile--ore:focus-visible) .so__img--ore { opacity: 1; }
+  .so[data-state="industries"]:has(.tile--ore:hover, .tile--ore:focus-visible) .so__img--industries { opacity: 0; }
+}
