@@ -411,7 +411,6 @@ br.m { display: none; }
 @media (max-width: 1023px) { .tiles > li.only-m { display: block; } .tiles > li.only-d { display: none; } }
 .so__special { margin: 24px 0 16px; }
 @media (min-width: 1024px) {
-  .so__panel[data-so-panel="services"] .tile:not(:hover):not(:focus-visible) { height: 120px; }
   .so[data-counter="services"] .so__counter { left: auto; right: calc(var(--pad) + 20px); }
 
   /* Стрелки: активная — белая с чёрной иконкой, неактивная — стекло с белой */
